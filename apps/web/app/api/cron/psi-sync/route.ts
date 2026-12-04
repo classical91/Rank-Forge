@@ -5,8 +5,9 @@ import { db } from "@rankforge/db";
 import { enqueuePageSpeedCollection } from "@/lib/queue";
 
 function isAuthorized(request: Request) {
+  const secret = process.env.NEXTAUTH_SECRET;
   const header = request.headers.get("authorization");
-  return header === `Bearer ${process.env.NEXTAUTH_SECRET}`;
+  return Boolean(secret?.trim()) && header === `Bearer ${secret}`;
 }
 
 export async function POST(request: Request) {

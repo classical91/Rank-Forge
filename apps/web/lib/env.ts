@@ -34,5 +34,9 @@ export const env = envSchema.parse({
   CRAWL_USER_AGENT: process.env.CRAWL_USER_AGENT
 });
 
-export const isGoogleAuthConfigured = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+export const isGoogleAuthConfigured = Boolean(env.GOOGLE_CLIENT_ID?.trim() && env.GOOGLE_CLIENT_SECRET?.trim());
+export const isAppAuthConfigured = isGoogleAuthConfigured && Boolean(env.NEXTAUTH_SECRET?.trim());
+export const isLocalDemoEnabled = !isAppAuthConfigured
+  && process.env.NODE_ENV === "development"
+  && process.env.RANKFORGE_ENABLE_LOCAL_DEMO === "true";
 export const isInlineQueueMode = env.QUEUE_DRIVER === "inline" || !env.REDIS_URL;

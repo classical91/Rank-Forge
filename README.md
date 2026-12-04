@@ -23,6 +23,13 @@ RankForge is an AI-assisted SEO SaaS focused on technical audits, connected perf
 6. Seed sample data with `corepack pnpm db:seed`.
 7. Start the app with `corepack pnpm dev`.
 
+For a demo on a loopback-only development instance, use a local seeded database,
+set `RANKFORGE_ENABLE_LOCAL_DEMO=true` in `apps/web/.env.local`, leave Google
+OAuth unconfigured, and start the web app with
+`corepack pnpm --filter @rankforge/web dev --hostname 127.0.0.1`.
+Production requires Google OAuth credentials and
+`NEXTAUTH_SECRET` for all workspace sign-ins.
+
 `QUEUE_DRIVER=inline` lets the web app process jobs without Redis for local development. Set `QUEUE_DRIVER=bullmq` with `REDIS_URL` when you want dedicated background processing.
 
 ## Railway Deployment

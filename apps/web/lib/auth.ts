@@ -6,9 +6,9 @@ import { redirect } from "next/navigation";
 
 import { db, type User } from "@rankforge/db";
 
-import { env, isGoogleAuthConfigured } from "./env";
+import { env, isAppAuthConfigured, isLocalDemoEnabled } from "./env";
 
-const providers = isGoogleAuthConfigured
+const providers = isAppAuthConfigured
   ? [
       GoogleProvider({
         clientId: env.GOOGLE_CLIENT_ID!,
@@ -48,7 +48,9 @@ export const authOptions: NextAuthOptions = {
 };
 
 export async function getAppSession() {
-  if (!isGoogleAuthConfigured || !env.NEXTAUTH_SECRET) {
+  if (!isAppAuthConfigured) {
+    if (!isLocalDemoEnabled) return null;
+
     const demoUser = await db.user.findUnique({
       where: {
         email: "demo@rankforge.local"
